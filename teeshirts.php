@@ -6,7 +6,7 @@
  */
 
 // Librairie du catalogue de produits. 
-
+//include('lib/sql.lib.php');
 include('lib/catalogue.lib.php');
 
 // Définir la variable $page pour indiquer la page affichée.
@@ -18,8 +18,8 @@ include('parties-communes/entete.php');
 /******* GESTION DU TRI ************/
 $tri = isset($_GET['tri']) ? $_GET['tri'] : "aleatoire";
 
-[$themes, $produits] = obtenirCatalogue($page, $langue, $tri);
-
+$themes = obtenirThemes($cnx);
+$produits = obtenirProduits($cnx);
 // Formatteur des montants d'argent
 $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 ?>
@@ -34,9 +34,9 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 
 					<!-- Gabarit pour le choix d'un thème -->
 
-					<?php foreach ($themes as $codeTheme => $nomTheme) : ?>
-						<option value="<?= $codeTheme; ?>">
-							<?= $nomTheme; ?>
+					<?php foreach ($themes as $unTheme) : ?>
+						<option value="<?= $unTheme->id; ?>">
+							<?= $unTheme->nom; ?>
 						</option>
 					<?php endforeach; ?>
 
