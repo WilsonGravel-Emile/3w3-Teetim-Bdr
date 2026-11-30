@@ -8,13 +8,18 @@
  * @return object[] Tableau des thèmes (chaque thème est un objet PHP ayant les props id)
  */
 function obtenirThemes($cnx){
-  $cnx = connexion();
   return lire($cnx, "SELECT * FROM theme");
 }
 
 /**
  * 
  */
-function obtenirProduits($cnx){
-  return [];
+function obtenirProduits($cnx, $filtre, $tri){
+  // On filtre si on a un nombre entier dans $filtre
+  $clauseWhere = (($filtre) != 'tous') ? "WHERE thm_id=? " : "";
+  // On vérifie que le tri est acceptable 
+  $triAcc = ['prix DESC', ' prix ASC', 'nom DESC', 'nom ASC','ventes DESC', 'dac DESC'];
+  $tri = (in_array($tri, $triAcc)) ? $tri : 'RAND()';
+  $params = ($filtre != 'tous') ? [$filtre] : [];
+  return lire($cnx, "SELECT * FROM produit $clauseWhere ORDER BY $tri", $params);
 }

@@ -22,49 +22,41 @@ function connexion() {
     ]);
 }
 
-// // Étape 1 : se connecter phpmyadmin et faire une requête sql en [tableau]
-// /**
-//  * Soumet une *requête paramétrée* au serveur BD.
-//  * @param PDO $cnx Objet de connexion.
-//  * @param string $req Chaine contenant une commade SQL.
-//  * @param array $param Tableau contenant les valuers de remplacement dans la requête SQL.
-//  *                     Par défaut ce tableau est vide.
-//  * @return PDOStatement|false le résultat de la requête ou false si la requête échoue. 
-//  */
-// function requete($cnx, $req, $param=[]) {
-//     //  stmt == set ¦ cnx == connexion
-//     $stmt = $cnx->prepare($req);
-//     if($stmt === false){
-//         return false;
-//     }
-//     return $stmt->execute($param) ? $stmt : false;
-// }
+// Étape 1 : se connecter phpmyadmin et faire une requête sql en [tableau]
+/**
+ * Soumet une *requête paramétrée* au serveur BD.
+ * @param PDO $cnx Objet de connexion.
+ * @param string $req Chaine contenant une commade SQL.
+ * @param array $param Tableau contenant les valuers de remplacement dans la requête SQL.
+ *                     Par défaut ce tableau est vide.
+ * @return PDOStatement|false le résultat de la requête ou false si la requête échoue. 
+ */
+function requete($cnx, $req, $param=[]) {
+    //  stmt == set ¦ cnx == connexion
+    $stmt = $cnx->prepare($req);
+    if($stmt === false){
+        return false;
+    }
+    return $stmt->execute($param) ? $stmt : false;
+}
 
-// function creer() {
+function creer() {
 
-// }
-// /**
-//  * Soumet une *requête paramétrée* de lecture de données (SELECT) au serveur BD.
-//  * @param PDO $cnx Objet de connexion.
-//  * @param string $req Chaine contenant une commade SQL.
-//  * @param array $param Tableau contenant les valuers de remplacement dans la requête SQL.
-//  *                     Par défaut ce tableau est vide.
-//  *@return array Un tableau contenant le jeu d'enregirstrements correspondant à la reqête 
-//  *                  de lecture de données SELECT. Si la requête échoue, un table vide 
-//  */
-// function lire($cnx, $req, $param=[]) {
-//     $res = requete($cnx, $req, $param);
-//     if($res===false){
-//         return[];
-//     }
-//     return $res->fetchAll();
-// }
-
-// function modifier() {
-
-// }
-
-// function supprimer() {
-
-// }
+}
+/**
+ * Soumet une *requête paramétrée* de lecture de données (SELECT) au serveur BD.
+ * @param PDO $cnx Objet de connexion.
+ * @param string $req Chaine contenant une commade SQL.
+ * @param array $param Tableau contenant les valuers de remplacement dans la requête SQL.
+ *                     Par défaut ce tableau est vide.
+ *@return array Un tableau contenant le jeu d'enregirstrements correspondant à la reqête 
+ *                  de lecture de données SELECT. Si la requête échoue, un table vide 
+ */
+function lire($cnx, $req, $param=[]) {
+    $res = requete($cnx, $req, $param);
+    if($res===false){
+        return [];
+    }
+    return $res->fetchAll();
+}
 ?>
